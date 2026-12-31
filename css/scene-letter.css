@@ -1,0 +1,451 @@
+/* Escena 6: Escritorio romántico con papeles rasgados y caligrafía */
+.scene--letter {
+  gap: 8px;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(255, 245, 233, 0.92) 0%, rgba(242, 224, 206, 0.9) 60%, rgba(218, 192, 174, 0.96) 100%);
+}
+
+.desk-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.desk-torn {
+  position: absolute;
+  width: 195px;
+  opacity: 0.55;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 6px 12px rgba(90, 42, 54, 0.14));
+}
+
+.desk-torn-tl {
+  left: -34px;
+  top: -16px;
+  transform: rotate(-8deg);
+}
+
+.desk-flower {
+  position: absolute;
+  opacity: 0.72;
+  filter: drop-shadow(0 8px 12px rgba(90, 42, 54, 0.18));
+}
+
+.df-tr {
+  width: 90px;
+  right: -18px;
+  top: 72px;
+  transform: rotate(15deg);
+}
+
+.df-bl {
+  width: 86px;
+  left: -18px;
+  bottom: 58px;
+  transform: rotate(-18deg);
+}
+
+.letter-head {
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.scene--letter.is-reading .letter-head {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.95);
+  pointer-events: none;
+}
+
+/* Escenario único del sobre y la hoja */
+.letter-stage {
+  position: relative;
+  z-index: 8;
+  width: min(92vw, 376px);
+  height: clamp(320px, 50svh, 450px);
+  display: grid;
+  place-items: center;
+  perspective: 1400px;
+}
+
+.envelope-model {
+  position: relative;
+  width: 286px;
+  height: 192px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 20px 30px rgba(82, 36, 48, 0.22));
+  transition: transform 0.9s var(--ease-editorial);
+}
+
+.scene--letter.is-reading .envelope-model {
+  cursor: default;
+}
+
+/* Capas independientes del sobre */
+.env-layer {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.85s var(--ease-editorial), opacity 0.75s ease;
+}
+
+.scene--letter.is-reading .env-back,
+.scene--letter.is-reading .env-side-left,
+.scene--letter.is-reading .env-side-right,
+.scene--letter.is-reading .env-front-pocket,
+.scene--letter.is-reading .env-top-flap {
+  transform: translateY(155px) scale(0.86);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+/* Capa 1: Parte posterior */
+.env-back {
+  z-index: 1;
+  border-radius: 10px;
+  background:
+    linear-gradient(180deg, #E8B6C4 0%, #D99CAF 100%);
+  border: 1px solid rgba(120, 62, 77, 0.22);
+  box-shadow: inset 0 6px 18px rgba(120, 62, 77, 0.16);
+}
+
+/* Capa 3: Pliegues laterales */
+.env-side-left {
+  z-index: 3;
+  border-radius: 10px;
+  background: linear-gradient(115deg, #F0C6D2 0%, #DFA7B8 100%);
+  clip-path: polygon(0 0, 52% 50%, 0 100%);
+  pointer-events: none;
+}
+
+.env-side-right {
+  z-index: 3;
+  border-radius: 10px;
+  background: linear-gradient(245deg, #F0C6D2 0%, #DFA7B8 100%);
+  clip-path: polygon(100% 0, 48% 50%, 100% 100%);
+  pointer-events: none;
+}
+
+/* Capa 4: Bolsillo frontal */
+.env-front-pocket {
+  z-index: 4;
+  border-radius: 0 0 10px 10px;
+  background:
+    linear-gradient(180deg, #F5CDD8 0%, #E7AEBF 55%, #DA99AD 100%);
+  clip-path: polygon(0 28%, 50% 66%, 100% 28%, 100% 100%, 0 100%);
+  box-shadow: inset 0 8px 16px rgba(120, 62, 77, 0.12);
+  pointer-events: none;
+}
+
+/* Capa 5: Solapa superior giratoria en 3D */
+.env-top-flap {
+  z-index: 6;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transform: rotateX(0deg);
+  transition: transform 0.8s cubic-bezier(0.26, 0.84, 0.28, 1), opacity 0.75s ease;
+  pointer-events: none;
+}
+
+.flap-outer,
+.flap-inner {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  clip-path: polygon(0 0, 100% 0, 50% 66%);
+  border-radius: 10px 10px 0 0;
+}
+
+.flap-outer {
+  background: linear-gradient(180deg, #F7D3DD 0%, #E5A7B9 100%);
+  filter: drop-shadow(0 4px 6px rgba(90, 42, 54, 0.15));
+}
+
+.flap-inner {
+  transform: rotateX(180deg) scaleY(-1);
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 245, 233, 0.5) 0 8px, rgba(248, 200, 220, 0.55) 8px 16px),
+    #F3CBD6;
+}
+
+.scene--letter.state-flap-open .env-top-flap {
+  transform: rotateX(174deg);
+}
+
+.scene--letter.is-reading .env-top-flap {
+  transform: translateY(155px) scale(0.86) rotateX(174deg);
+  opacity: 0.22;
+}
+
+.scene--letter.state-flap-behind .env-top-flap {
+  z-index: 1;
+}
+
+/* Capa 6: Sello decorativo de lacre */
+.env-wax-seal {
+  position: absolute;
+  left: 50%;
+  top: 63%;
+  z-index: 7;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  border-radius: 50% 47% 52% 48%;
+  background: radial-gradient(circle at 34% 30%, #DF86A0 0%, #9E4860 55%, #783E4D 100%);
+  box-shadow:
+    0 6px 12px rgba(72, 24, 38, 0.35),
+    inset 0 0 0 4px rgba(255, 235, 240, 0.22),
+    inset 0 3px 6px rgba(255, 255, 255, 0.25);
+  display: grid;
+  place-items: center;
+  color: #FFF5E9;
+  font-size: 16px;
+  transition: transform 0.45s ease, opacity 0.45s ease;
+}
+
+.scene--letter.state-unsealed .env-wax-seal {
+  transform: translate(-50%, -62%) scale(1.16);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Capa 2: Hoja interior única (se desliza, sale y se lee directamente en el centro) */
+.letter-sheet {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  z-index: 2;
+  width: 262px;
+  height: 162px;
+  transform: translate(-50%, 0) scale(0.95);
+  transform-origin: center center;
+  border-radius: 4px 7px 5px 6px;
+  background:
+    radial-gradient(circle at 18% 14%, rgba(212, 178, 146, 0.16) 0%, transparent 40%),
+    radial-gradient(circle at 86% 88%, rgba(190, 146, 124, 0.18) 0%, transparent 45%),
+    linear-gradient(178deg, #FFF5E9 0%, #F5E9DB 62%, #EFE0CE 100%);
+  border: 1px solid #DEC6B0;
+  box-shadow:
+    0 6px 16px rgba(72, 32, 42, 0.14),
+    inset 0 0 26px rgba(188, 148, 120, 0.18);
+  padding: 20px 20px 22px;
+  overflow: hidden;
+  transition:
+    transform 1s cubic-bezier(0.22, 0.85, 0.24, 1),
+    width 0.85s var(--ease-editorial),
+    height 0.85s var(--ease-editorial),
+    box-shadow 0.85s ease;
+  will-change: transform, width, height;
+}
+
+/* Bordes ligeramente irregulares y fibras visibles de papel antiguo */
+.sheet-fibers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  background-image:
+    repeating-linear-gradient(12deg, rgba(138, 98, 78, 0.08) 0 1px, transparent 1px 11px),
+    repeating-linear-gradient(-24deg, rgba(120, 62, 77, 0.05) 0 1px, transparent 1px 17px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' fill='%23d8bfaa' filter='url(%23f)' opacity='0.45'/%3E%3C/svg%3E");
+}
+
+.sheet-floral-corner {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  width: 58px;
+  opacity: 0.32;
+  pointer-events: none;
+  transform: rotate(-12deg);
+}
+
+.sheet-content {
+  position: relative;
+  z-index: 2;
+  text-align: left;
+  opacity: 0.35;
+  transition: opacity 0.55s ease 0.2s;
+}
+
+/* Estado 3: la hoja se desliza hacia arriba saliendo del sobre */
+.scene--letter.state-sliding .letter-sheet {
+  transform: translate(-50%, -148px) scale(0.98);
+  height: 230px;
+}
+
+/* Estado 4: la misma hoja pasa al frente, se centra y amplía para leerse directamente */
+.scene--letter.is-reading .letter-sheet {
+  z-index: 14;
+  width: min(86vw, 336px);
+  height: auto;
+  max-height: clamp(360px, 58svh, 500px);
+  bottom: auto;
+  top: 50%;
+  transform: translate(-50%, -68%) scale(1);
+  padding: 18px 20px 16px;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(199, 124, 145, 0.35) transparent;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  box-shadow:
+    0 26px 52px rgba(72, 32, 42, 0.26),
+    0 6px 16px rgba(72, 32, 42, 0.14),
+    inset 0 0 28px rgba(188, 148, 120, 0.2);
+}
+
+.scene--letter.is-reading .letter-sheet::-webkit-scrollbar {
+  width: 4px;
+}
+
+.scene--letter.is-reading .letter-sheet::-webkit-scrollbar-thumb {
+  background: rgba(199, 124, 145, 0.35);
+  border-radius: 999px;
+}
+
+.scene--letter.is-reading .sheet-content {
+  opacity: 1;
+}
+
+.letter-date {
+  margin: 0 0 5px;
+  font-family: var(--font-sans);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--botanical-green);
+}
+
+.letter-salutation {
+  margin: 0 0 7px;
+  font-family: var(--font-script);
+  font-size: 24px;
+  line-height: 1.1;
+  color: var(--burgundy);
+}
+
+.letter-paragraph {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.letter-closing {
+  margin-top: 8px;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.letter-sender {
+  margin: 2px 0 0;
+  font-family: var(--font-script);
+  font-size: 22px;
+  color: var(--burgundy);
+}
+
+@media (max-height: 740px) {
+  .letter-stage {
+    height: clamp(285px, 47svh, 360px);
+  }
+  .scene--letter.is-reading .letter-sheet {
+    height: clamp(280px, 45svh, 340px);
+    padding: 16px 16px 18px;
+  }
+  .letter-paragraph {
+    font-size: 15px;
+  }
+}
+.scene--letter [hidden],.scene--letter:not(.is-reading) .scene-actions {display:none}
+.scene--letter .env-wax-seal {
+  width:56px;height:54px;font:32px/1 var(--font-script);
+  border-radius:47% 54% 42% 53% / 54% 45% 57% 48%;
+  text-shadow:0 2px 2px #5b122f;
+  background:radial-gradient(circle at 35% 26%,#e88e9d,#ae3b5b 54%,#741d40 72%,#ca4761);
+}
+.env-wax-seal::before {content:"";position:absolute;inset:6px;border-radius:50%;border:2px solid #ffb8b977;box-shadow:inset 0 2px 4px #66193299,0 2px 2px #61153177}
+.scene--letter.state-unsealed .env-wax-seal {transform:translate(-20%,-90%) rotate(25deg) scale(1.23)}
+.scene--letter.is-reading .letter-head {position:absolute;top:0}
+.scene--letter.is-reading .letter-stage {height:min(70svh,670px);flex-shrink:1;min-height:0}
+.scene--letter.is-reading .envelope-model {position:absolute;top:50%;transform:translateY(-50%)}
+.scene--letter.is-reading .letter-sheet {
+  width:min(90vw,374px);height:min(70svh,670px);max-height:calc(100svh - 218px);
+  transform:translate(-50%,-50%);padding:23px clamp(19px,6vw,28px) 26px;
+  outline:none;touch-action:pan-y;
+  box-shadow:3px 4px #ead6c2,5px 7px #fff1df,0 18px 35px #64293c38,inset 0 0 20px #c397731c;
+}
+.scene--letter.is-reading .letter-paragraph {font-size:clamp(17px,4.7vw,19px);line-height:1.48;margin-bottom:15px}
+.letter-salutation {font-size:31px;margin:12px 0 18px}
+.letter-sender {font-size:29px;transform:rotate(-3deg);transform-origin:left}
+.letter-closing {font-size:17px}
+.sheet-floral-corner {opacity:.14}
+#letterHint {margin:0;min-height:18px;font-size:14px}
+#letterNumber {font:11px var(--font-sans);letter-spacing:.14em;color:var(--burgundy)}
+.scene--letter .scene-actions {position:relative;z-index:10;flex-wrap:nowrap;gap:10px}
+.scene--letter .scene-actions button {font-size:15px;padding:10px 15px}
+.scene--letter.is-reading {gap:8px}
+.scene--letter.is-reading .env-layer {pointer-events:none}
+@media(max-height:720px){
+  .scene--letter.is-reading .letter-stage,.scene--letter.is-reading .letter-sheet {height:calc(100svh - 208px);max-height:none}
+  .scene--letter.is-reading .letter-paragraph {font-size:17px}
+}
+
+.scene--letter .env-wax-seal {background:transparent url('../assets/images/sello-m.png') center/contain no-repeat;width:66px;height:66px;border:0;box-shadow:none;filter:drop-shadow(1px 4px 3px #73223555)}
+.env-wax-seal::before,.env-wax-seal span{display:none}
+.sheet-floral-corner {opacity:.23;rotate:17deg}
+.scene--letter.is-reading .letter-sheet {border:1px solid #d6ab9277;background-color:#fff9ee;scrollbar-color:#c48390 transparent;scrollbar-width:thin}
+.letter-salutation {text-decoration:underline 1px #bd738d77;text-underline-offset:6px}
+.letter-sender {font-size:25px;text-wrap:balance;line-height:1.24;padding-bottom:10px}
+.letter-sender:after {content:"";display:block;margin:12px auto 0;width:54px;height:54px;background:url('../assets/images/flor-m.png') center/contain no-repeat}
+
+/* La solapa y el bolsillo comparten el mismo borde al abrirse. */
+.state-unsealed .letter-head,.state-unsealed #letterHint {opacity:0;transition:opacity .3s}
+.scene--letter.state-sliding:not(.is-reading) .letter-sheet {
+  transform:translate(-50%,-118px);height:162px;transition:transform .85s ease-in-out;
+}
+.scene--letter.state-sliding .env-layer {translate:0 75px;opacity:0;transition:translate .8s .18s,opacity .48s .4s,transform .6s}
+.scene--letter.is-reading .env-layer,.is-reading #letterHint,.is-reading .env-wax-seal {display:none}
+.scene--letter.is-reading .letter-stage {
+  position:absolute;top:calc(60px + env(safe-area-inset-top));bottom:calc(110px + env(safe-area-inset-bottom));
+  height:auto;max-height:760px;margin:auto;width:min(91vw,382px);
+}
+.scene--letter.is-reading .envelope-model {
+  inset:0;width:100%;height:100%;transform:none;transition:none;filter:none
+}
+.scene--letter.is-reading .letter-sheet {
+  inset:0;transform:none;width:100%;height:100%;max-height:none;overflow:hidden;
+  transition:none;will-change:auto;padding:clamp(15px,2.8svh,26px) clamp(16px,5vw,25px);
+}
+.is-reading .sheet-content {display:flow-root;transition:none;overflow-wrap:anywhere}
+.is-reading .sheet-content > :last-child {margin-bottom:0}
+.is-reading .letter-sender {transform:none;padding:0;margin:4px 0;font-size:23px}
+.is-reading .letter-sender:after {display:none}
+.is-reading .letter-closing {margin:6px 0 0}
+.scene--letter.is-reading .scene-actions {
+  position:absolute;bottom:calc(46px + env(safe-area-inset-bottom));margin:0;gap:8px;
+}
+#letterPrev:disabled {opacity:.42}
+#letterNumber {white-space:nowrap;letter-spacing:.05em}
+.is-reading #playWoman {position:absolute;top:10px;z-index:9}
+@media(max-width:355px){
+  .scene--letter.is-reading .scene-actions button {padding-inline:9px;font-size:14px}
+}
+@media(max-height:530px){
+  .scene--letter.is-reading .letter-stage {top:48px;bottom:86px}
+  .scene--letter.is-reading .scene-actions {bottom:32px}
+  .scene--letter.is-reading .letter-paragraph {font-size:15px;line-height:1.28;margin-bottom:8px}
+  .is-reading .letter-salutation {font-size:23px;margin:4px 0 9px}
+  .is-reading .letter-sender {font-size:18px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .is-reading .letter-sheet {animation:unfoldLetter .72s cubic-bezier(.2,.75,.26,1) both}
+  .is-reading .scene-actions {animation:letterControls .45s .32s both}
+}
+@keyframes unfoldLetter {from{opacity:.5;transform:translateY(-6%) scale(.81) rotate(-2deg)}to{opacity:1;transform:none}}
+@keyframes letterControls {from{opacity:0}to{opacity:1}}
+
+.is-reading .letter-closing {font-style:italic}

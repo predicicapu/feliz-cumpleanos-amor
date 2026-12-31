@@ -1,0 +1,371 @@
+/* Escena 2: Composición de revista botánica y scrapbook */
+.scene--cover {
+  background:
+    radial-gradient(circle at 50% 48%, rgba(255, 245, 233, 0.94) 0%, rgba(245, 233, 219, 0.88) 62%, rgba(233, 213, 198, 0.96) 100%);
+}
+
+.cover-collage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.collage-clipping {
+  position: absolute;
+  border-radius: 6px;
+  box-shadow: 0 12px 28px rgba(90, 42, 54, 0.16);
+  border: 3px solid rgba(255, 245, 233, 0.72);
+}
+
+.clip-tulips {
+  width: 178px;
+  right: -28px;
+  top: 52px;
+  transform: rotate(7deg);
+  opacity: 0.78;
+}
+
+.clip-hibiscus {
+  width: 158px;
+  left: -34px;
+  bottom: 54px;
+  transform: rotate(-8deg);
+  opacity: 0.76;
+}
+
+.clip-lilia {
+  width: 170px;
+  right: -46px;
+  bottom: 24px;
+  transform: rotate(-5deg);
+  opacity: 0.68;
+  /* Recorta la franja superior de Pinterest manteniendo solo la lámina botánica */
+  clip-path: inset(13% 6% 9% 6% round 8px);
+}
+
+.collage-torn-paper {
+  position: absolute;
+  left: -22px;
+  top: -18px;
+  width: 215px;
+  opacity: 0.78;
+  mix-blend-mode: multiply;
+  transform: rotate(-4deg);
+  filter: drop-shadow(0 6px 12px rgba(120, 62, 77, 0.14));
+}
+
+.collage-lace-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 16%;
+  height: 22px;
+  opacity: 0.34;
+  background:
+    radial-gradient(circle at 12px 11px, rgba(255, 245, 233, 0.95) 6px, transparent 6.5px) 0 0 / 24px 22px repeat-x;
+}
+
+.collage-flower {
+  position: absolute;
+  filter: drop-shadow(0 10px 14px rgba(102, 46, 61, 0.2));
+}
+
+.fl-hibiscus {
+  width: 102px;
+  left: 10px;
+  top: 16%;
+  transform: rotate(-14deg);
+}
+
+.fl-sakura {
+  width: 82px;
+  right: 14px;
+  top: 22%;
+  transform: rotate(16deg);
+}
+
+.fl-lily {
+  width: 106px;
+  right: 16px;
+  bottom: 14%;
+  transform: rotate(-10deg);
+}
+
+.vintage-postmark {
+  position: absolute;
+  left: 20px;
+  top: 46%;
+  width: 86px;
+  height: 86px;
+  color: rgba(120, 62, 77, 0.32);
+  transform: rotate(-14deg);
+}
+
+/* Centro editorial de la portada */
+.cover-editorial {
+  position: relative;
+  z-index: 6;
+  width: min(88%, 350px);
+  padding: 28px 22px 26px;
+  border-radius: 18px 14px 20px 16px;
+  background:
+    radial-gradient(circle at 50% 25%, rgba(255, 250, 244, 0.96), rgba(245, 233, 219, 0.92));
+  border: 1px solid rgba(199, 124, 145, 0.42);
+  box-shadow:
+    0 24px 48px rgba(90, 42, 54, 0.18),
+    inset 0 0 0 6px rgba(255, 245, 233, 0.65),
+    inset 0 0 0 7px rgba(199, 124, 145, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.cover-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(42px, 11vw, 56px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: var(--burgundy);
+}
+
+.cover-title em {
+  font-family: var(--font-script);
+  font-style: normal;
+  font-size: 1.08em;
+  color: var(--pink-antique);
+  display: block;
+  margin-top: 2px;
+}
+
+.cover-subtitle {
+  margin: 2px 0 4px;
+  max-width: 260px;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--ink-muted);
+}
+
+/* Barra de carga decorativa con botella de Coca-Cola */
+.coca-loader {
+  width: 100%;
+  max-width: 280px;
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.coca-track {
+  position: relative;
+  width: 100%;
+  height: 16px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(248, 200, 220, 0.45);
+  border: 1px solid rgba(199, 124, 145, 0.65);
+  box-shadow: inset 0 2px 4px rgba(120, 62, 77, 0.14);
+}
+
+.coca-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 145, 181, 0.95) 0 8px,
+      rgba(199, 124, 145, 0.95) 8px 16px
+    );
+  box-shadow: 0 0 8px rgba(255, 145, 181, 0.45);
+}
+
+.coca-bottle-runner {
+  position: absolute;
+  left: 0%;
+  bottom: -9px;
+  width: 23px;
+  transform: translateX(-50%) rotate(-7deg);
+  transform-origin: bottom center;
+  pointer-events: none;
+  will-change: left, transform;
+}
+
+.coca-bottle-img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 5px 8px rgba(90, 42, 54, 0.28));
+}
+
+.coca-percent {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--burgundy);
+}
+
+.cover-actions {
+  margin-top: 6px;
+  min-height: 46px;
+  display: grid;
+  place-items: center;
+}
+
+.cover-actions .btn-editorial {
+  opacity: 0;
+  transform: translateY(8px) scale(0.96);
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease-editorial), transform 0.45s var(--ease-editorial);
+}
+
+.cover-actions .btn-editorial.ready {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+@media (max-height: 740px) {
+  .cover-editorial {
+    padding: 22px 18px 20px;
+    gap: 8px;
+  }
+  .coca-loader {
+    margin-top: 12px;
+  }
+}
+.cover-title em { width: min(210px, 54vw); }
+.signature { display:block; width:100%; stroke-width:3.1; color:#b95472; }
+.cover-note {
+  margin:0;
+  color:#87465a;
+  font: 18px/1.15 var(--font-script);
+  max-width: 220px;
+  text-wrap:balance;
+}
+.cover-bloom { position:absolute; mix-blend-mode:multiply; pointer-events:none; }
+.fresia { top:-30px; left:-24px; width:100px; transform:rotate(-28deg); }
+.clavel { bottom:-24px; right:-20px; width:84px; transform:rotate(18deg); }
+.coca-loader { margin-top:38px; width:94%; }
+.scene--cover::after {
+  content:""; position:absolute; inset:-30%; z-index:4; pointer-events:none;
+  background:linear-gradient(117deg,transparent 27%,#ffedbd61 40%,#fff8df80 47%,transparent 60%);
+  mix-blend-mode:screen;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .scene--calendar:not(.active) { transition:opacity 1.35s .2s,visibility 1.55s; transform:none; }
+  .scene--cover.active { transition:opacity 1.45s ease-in-out,visibility 0s,transform 1.4s; }
+  .scene--cover.active .cover-editorial { animation:cover-in 1.65s ease-out both; }
+  .scene--cover.active::after { animation:sunlight 9s ease-in-out infinite alternate; }
+  .scene--cover.active .signature path { stroke-dasharray:100; animation:sign .84s 1s ease-in-out both; }
+  .scene--cover.active .signature path:nth-child(2) { animation-delay:1.8s; animation-duration:.64s; }
+  .scene--cover.active .signature path:nth-child(3) { animation-delay:2.4s; animation-duration:.76s; }
+  .scene--cover.active .signature path:last-child { animation-delay:3.12s; animation-duration:.21s; }
+  .scene--cover.active .cover-note { animation:cover-in .9s 3.18s both; }
+  .collage-clipping, .collage-flower, .cover-bloom {
+    translate:var(--px,0px) var(--py,0px); transition:translate 1s ease-out;
+  }
+  .collage-clipping { translate:calc(var(--px,0px)*-.55) calc(var(--py,0px)*-.55); }
+  .scene--cover.active :is(.collage-flower,.cover-bloom) { animation:breeze 5s ease-in-out infinite alternate; }
+  .scene--cover.active :is(.fl-lily,.clavel,.fl-sakura) { animation-delay:-3s; }
+
+  .scene--cover.active:has(.ready) .coca-bottle-img { animation:cheers .68s ease-out; }
+}
+@keyframes stripes { to { background-position:22.627px 0; } }
+@keyframes cheers { 40% {translate:0 -8px; rotate:10deg} 75% {rotate:-4deg} }
+@keyframes breeze { from {rotate:-3deg} to {rotate:4deg} }
+@keyframes sunlight { from {translate:-24% 0} to {translate:28% 0} }
+@keyframes cover-in { from {opacity:0; transform:translateY(16px) scale(.96)} to {opacity:1;transform:none} }
+@keyframes sign { from {stroke-dashoffset:100} to {stroke-dashoffset:0} }
+@media(max-height:660px) {
+  .cover-editorial { gap:5px; padding-block:14px; }
+  .cover-title {font-size:36px}
+  .cover-title em {width:156px}
+  .cover-subtitle {font-size:16px}
+  .coca-loader {margin-top:26px}
+  .coca-bottle-runner {width:18px}
+  .cover-note {font-size:16px}
+}
+/* Las flores se funden con el papel incluso fuera del borde de la tarjeta. */
+.cover-editorial { isolation:isolate; }
+.cover-bloom { mask-image:radial-gradient(ellipse closest-side,black 78%,transparent 99%); }
+.fresia { top:-5px; left:-5px; width:min(23%,80px); }
+.clavel { bottom:-4px; right:-4px; width:min(18%,64px); }
+.cover-note { max-width:min(78%,220px); }
+@media(max-width:380px) {
+  .cover-note { font-size:16px; }
+  .cover-subtitle { max-width:85%; }
+  .coca-loader { margin-top:37px; }
+}
+
+
+.coca-track {
+  height:20px;
+  background:#fff8ef;
+  border-color:#d89198;
+  box-shadow:0 3px 9px #a32e511c,inset 0 2px 4px #9c485331,0 0 0 2px #fff9ed;
+}
+.coca-fill {
+  overflow:hidden;
+  position:relative;
+  background:linear-gradient(180deg,#ffffff60,transparent 53%,#8b003326),
+    linear-gradient(95deg,#ffabb8,#f66892 50%,#cc325c);
+  box-shadow:0 0 10px #fa618d77,inset 0 1px 1px #fff9;
+}
+.coca-fill::before,.coca-fill::after {
+  content:"";position:absolute;inset:0;
+}
+.coca-fill::before {
+  background:radial-gradient(circle at 6px 4px,#fff9 1px,transparent 1.6px),
+    radial-gradient(circle at 16px 8px,#fff7 1.6px,transparent 2px);
+  background-size:26px 100%;
+}
+.coca-fill::after {
+  background:linear-gradient(115deg,transparent 30%,#fff9 47%,transparent 60%);
+  transform:translateX(-100%);
+}
+.coca-percent {
+  display:flex;align-items:center;gap:9px;
+  font:600 15px/1.4 var(--font-sans);font-variant-numeric:tabular-nums;
+  letter-spacing:.06em;color:#9b3154;
+}
+.coca-percent::before,.coca-percent::after {
+  content:"♥";color:#de6486;font:13px/1 Georgia;
+}
+.fizz {position:absolute;inset:0;pointer-events:none}
+.fizz i {
+  position:absolute;bottom:24%;left:0;width:7px;height:7px;
+  border:1px solid #e97996;border-radius:50%;opacity:0;
+  background:radial-gradient(circle at 32% 25%,white 15%,#ffc0d28c 50%,#ef739866);
+  --drift-x:-14px;
+}
+.fizz i:nth-child(2) {left:85%;--drift-x:9px;width:5px;height:5px}
+.fizz i:nth-child(3) {--drift-x:-19px;width:5px;height:5px}
+.fizz i:nth-child(4),.fizz i:nth-child(5) {
+  width:12px;height:15px;border:0;border-radius:0;background:#dba04e;
+  clip-path:polygon(50% 0,63% 38%,100% 50%,63% 62%,50% 100%,37% 62%,0 50%,37% 38%);
+}
+.fizz i:nth-child(5) {left:80%;--drift-x:10px;width:9px}
+@media(prefers-reduced-motion:no-preference) {
+  .scene--cover.active .coca-fill::after {animation:sodaShine 2.3s ease-in-out infinite}
+  .scene--cover.active .fizz i {animation:bottleFizz 1.5s ease-out 4}
+  .scene--cover.active .fizz i:nth-child(2) {animation-delay:.3s}
+  .scene--cover.active .fizz i:nth-child(3) {animation-delay:.67s}
+  .scene--cover.active .fizz i:nth-child(4) {animation-delay:1s}
+  .scene--cover.active .fizz i:nth-child(5) {animation-delay:1.25s}
+  .scene--cover.active:has(.ready) .coca-percent {animation:percentPop .6s ease-out}
+}
+@keyframes sodaShine {65%,100%{transform:translateX(100%)}}
+@keyframes bottleFizz {
+  0% {transform:scale(.25)}
+  30%,65% {opacity:1}
+  100% {opacity:0;transform:translate(var(--drift-x),-49px) scale(1.15)}
+}
+@keyframes percentPop {45%{transform:scale(1.18)}}

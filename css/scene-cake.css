@@ -1,0 +1,107 @@
+.scene--cake {
+  --wind:0; gap:clamp(12px,3svh,32px); color:#fff1de;
+  background:radial-gradient(ellipse at 50% 47%,#703848,#361624 55%,#160d19);
+}
+.cake-candlelight,.celebration-layer {position:absolute;inset:0;pointer-events:none}
+.cake-candlelight {background:radial-gradient(ellipse at center,#ffb36d48,transparent 60%),#e58d851f;transition:opacity 1s}
+.active .cake-candlelight {animation:dusk 4s both}
+@keyframes dusk {from{opacity:1}to{opacity:.36}}
+.scene--cake .scene-kicker {color:#f1baa5;letter-spacing:.3em}
+.cake-wish-prompt {font:400 clamp(25px,4.1svh,36px)/1.12 var(--font-display);max-width:340px;margin:6px auto;text-wrap:balance}
+.cake-stage {position:relative;width:min(95%,39svh,338px);aspect-ratio:1/1.42;flex:none;transition:filter .8s,opacity .65s,scale .8s}
+.dessert {position:absolute;bottom:3%;left:0;width:100%;filter:drop-shadow(1px 10px 9px #260717aa) saturate(.92) brightness(.95)}
+.platter {position:absolute;bottom:0;width:100%;height:27%;border-radius:50%;background:radial-gradient(ellipse,#edd9ca 54%,#af8274 61%,#fff3de 65%,#dbb277 68%,#fff2c2 70%);box-shadow:0 4px #a36344,0 18px 30px #10020b99}
+.wax {position:absolute;width:20%;top:10%;left:29%;rotate:-4deg;filter:drop-shadow(1px 3px 2px #59142470)}
+.wax:last-child {left:51%;rotate:4deg}
+.wax img {display:block;width:100%;clip-path:inset(0 0 10%);filter:saturate(1.12) brightness(.96)}
+.wax:after {content:"";position:absolute;left:54%;top:-2%;width:5%;height:10%;background:linear-gradient(#30171b,#b46b49,#ffdfbb);border-radius:10px}
+.candle-flame-wrap,.candle-smoke {position:absolute;left:56%;bottom:101%;width:25%;height:26%;transform-origin:50% 100%;translate:-50% 0;z-index:2}
+.candle-flame-wrap {transform:skewX(calc(var(--wind)*-38deg)) scaleY(calc(1 - var(--wind)*.52));transition:transform .1s,opacity .22s}
+.fire,.fire:before,.fire:after {position:absolute;inset:0;content:"";border-radius:53% 47% 52% 48% / 77% 76% 24% 23%;transform-origin:bottom}
+.fire {background:linear-gradient(#ff9220,#ffcc45 57%,#ff8a13 83%,#9263ce);box-shadow:0 0 9px #ffad29,0 0 24px 9px #ff9c3377,0 0 60px 28px #ffb33333;animation:dance .85s infinite alternate ease-in-out}
+.fire:before {inset:24% 16% 9%;background:#ffffd2;filter:blur(1px)}
+.fire:after {inset:68% 28% 0;background:linear-gradient(transparent,#93acff)}
+.wax:last-child .fire {animation-delay:-.43s;animation-duration:.68s}
+@keyframes dance {0%{transform:skewX(5deg) scaleY(.95)}37%{transform:skewX(-4deg) scaleY(1.08)}64%{transform:skewX(2deg) scaleY(.93)}100%{transform:skewX(-6deg)}}
+
+.candle-flame-wrap.extinguished {opacity:0;animation:flameOut 1.12s ease-in-out forwards}
+@keyframes flameOut {
+  0% {opacity:1;transform:skewX(-18deg) scaleY(.9)}
+  25% {opacity:1;transform:skewX(-44deg) scale(.91,.75)}
+  42% {opacity:1;transform:skewX(-26deg) scale(.87,.89)}
+  65% {opacity:.93;transform:skewX(-53deg) scale(.78,.48)}
+  80% {opacity:.8;transform:skewX(-35deg) scale(.57,.34)}
+  100% {opacity:0;transform:skewX(-57deg) scale(.08,.04)}
+}
+.candle-smoke {opacity:0;pointer-events:none}
+.candle-smoke.rising {opacity:1}
+.rising::before,.rising::after {
+  content:"";position:absolute;bottom:0;left:34%;width:32%;height:92%;
+  border-left:3px solid #ffece0;border-radius:50%;filter:blur(1.6px);
+  transform-origin:bottom;animation:wisp 2.15s ease-out both;
+}
+.rising::after {animation-delay:.26s;animation-duration:1.85s;left:12%;rotate:-15deg;filter:blur(2.5px)}
+.wax:has(.rising)::after {animation:ember 1.45s ease-out both}
+@keyframes ember {from{background:#ffbd6a;box-shadow:0 0 8px 2px #ff803b}to{background:#48272a;box-shadow:0 0 0 transparent}}
+@keyframes wisp {
+  0% {opacity:0;transform:scale(.3,.05)}
+  15% {opacity:.92;transform:skewX(-16deg) scale(.8,.75)}
+  45% {opacity:.66;transform:translate(5px,-42%) skewX(12deg) scale(1.35,1.4)}
+  75% {opacity:.35;transform:translate(-5px,-115%) skewX(-12deg) scale(2,1.7);filter:blur(3px)}
+  100% {opacity:0;transform:translate(10px,-190%) scale(3,2);filter:blur(5px)}
+}
+.cake-actions {position:relative;z-index:4;margin:0;gap:9px}
+.cake-actions button {font-size:clamp(14px,3.6vw,17px);padding:12px 16px}
+.cake-actions .btn-soft {background:#ffe8e414;color:#fff1df;border:1px solid #ffded780}
+#micNotice {margin:0;position:absolute;bottom:6%;font:15px var(--font-serif)}
+.listening {box-shadow:0 0 0 calc(var(--wind)*8px) #ffbba43b}
+.scene--cake:before {content:"";position:absolute;inset:0;background:#100812;opacity:0;transition:opacity .7s}
+
+.scene--cake.blown:before {opacity:1;transition:opacity 2.25s 1s}
+.blown:not(.is-wished) .cake-actions {opacity:0;pointer-events:none;transition:opacity .55s}
+.blown:not(.is-wished) .scene-head {opacity:0;transition:opacity 1.2s .35s}
+.blown:not(.is-wished) .cake-stage {animation:cakeFarewell 4.25s both}
+@keyframes cakeFarewell {
+  0%,27% {opacity:1;filter:brightness(1)}
+  58% {opacity:1;filter:brightness(.79)}
+  70% {opacity:.97;filter:brightness(.73)}
+  100% {opacity:0;filter:brightness(.4)}
+}
+.cake-outcome,.is-wished .cake-stage,.is-wished .scene-head {display:none}
+.is-wished .cake-outcome {position:relative;display:grid;justify-items:center;gap:clamp(12px,2.5svh,22px);animation:revealWish 1.65s both;text-shadow:0 2px 8px #150612}
+@keyframes revealWish {from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.last-photo {height:min(35svh,290px);aspect-ratio:3/4;object-fit:cover;border:6px solid #fff5e7;border-bottom-width:18px;rotate:-4deg;box-shadow:0 8px 32px #090311aa}
+.cake-final-wish {max-width:324px;margin:0;font:clamp(17px,2.5svh,21px)/1.35 var(--font-serif);text-wrap:balance}
+.cake-greeting {margin:0;color:#ffc6d5;font:clamp(28px,4.6svh,40px)/1.1 var(--font-script);text-wrap:balance}
+.celebration-layer i {position:absolute;border-radius:50%;width:3px;height:3px;background:currentColor;box-shadow:0 0 6px currentColor}
+@media(max-width:370px){.cake-actions button{padding:11px 10px}}
+@media(max-height:590px){.scene--cake{gap:9px;overflow:auto}.last-photo{height:26svh}.cake-stage{width:33svh}}
+
+.wax {top:11%}
+.wax img {clip-path:polygon(0 0,100% 0,100% 89%,80% 90%,64% 88%,48% 90%,25% 89%,0 90%)}
+.cake-stage:after {content:"";position:absolute;inset:25% 5% 25%;pointer-events:none;background:radial-gradient(ellipse at 50% 37%,#ffb45866,transparent 65%);mix-blend-mode:screen;transition:opacity .38s}
+.blown .cake-stage:after {opacity:0;transition:opacity 1.1s .6s}
+.scene--cake.active:not(.blown) .cake-stage {animation:lightCake 1.65s both}
+.scene--cake.active:not(.blown) .scene-head {animation:revealWish 1.2s .85s both}
+@keyframes lightCake {from{opacity:0;filter:brightness(.2)}to{opacity:1;filter:brightness(1)}}
+#micBlowBtn {order:-1;background:#fce2df;color:#72263e}
+#blowCandlesBtn {background:none;box-shadow:none;color:#ffe2d7;border:0;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+.scene--cake.is-wished {gap:12px;overflow-y:auto;justify-content:safe center}
+.is-wished .cake-outcome {gap:clamp(6px,1.5svh,14px);animation-delay:.18s}
+.last-photo {height:min(28svh,240px)}
+.cake-final-wish {white-space:pre-line;font-size:clamp(16px,2.2svh,19px);line-height:1.19}
+.farewell {margin:0;color:#ffddd0;font:italic 18px var(--font-serif)}
+#replayExperienceBtn {visibility:hidden;opacity:0;transition:opacity 1s}
+#replayExperienceBtn.ready {visibility:visible;opacity:1}
+@media(max-height:700px){.last-photo{height:19svh}.scene--cake.is-wished{gap:6px}.cake-final-wish{font-size:16px}.cake-greeting{font-size:26px}}
+@media(prefers-reduced-motion:reduce){.scene--cake.active *,.scene--calendar:after{animation:none!important;transition:none!important}}
+
+.cake-stage:after {background:radial-gradient(ellipse 48% 35% at 50% 37%,#ffbf6b52,transparent)}
+.celebration-layer {mask-image:linear-gradient(black 26%,transparent 39%)}
+#memories {width:min(85vw,350px);max-height:82svh;overflow:auto;padding:25px 22px;background:#fff6eb;color:#79364b;border:1px solid #d9ae99;border-radius:16px;box-shadow:0 14px 65px #23091977;text-align:center}
+#memories::backdrop {background:#230919af;backdrop-filter:blur(5px)}
+#memories h2 {font:30px/1.15 var(--font-script);margin:0 0 12px}
+#memories button,#memories summary {display:block;width:100%;cursor:pointer;border:0;background:none;color:inherit;padding:12px 4px;font:18px/1.2 var(--font-serif);border-top:1px solid #ba7e8a44}
+#memories summary {font-style:italic}
+#memories p {margin:0 0 16px;font:17px/1.4 var(--font-serif)}
+#memories button:hover,#memories summary:hover {background:#ffd8de66}

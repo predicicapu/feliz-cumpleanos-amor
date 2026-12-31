@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F5E9DB">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Feliz cumpleaños amor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600&family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/global.css?v=19">
+  <link rel="stylesheet" href="./css/scene-calendar.css?v=17">
+  <link rel="stylesheet" href="./css/scene-cover.css?v=21">
+  <link rel="stylesheet" href="./css/scene-curtains.css?v=17">
+  <link rel="stylesheet" href="./css/scene-book.css?v=25">
+  <link rel="stylesheet" href="./css/scene-camera.css?v=23">
+  <link rel="stylesheet" href="./css/scene-letter.css?v=31">
+  <link rel="stylesheet" href="./css/scene-cake.css?v=20">
+</head>
+<body>
+  <main id="app" aria-live="polite">
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <header class="hud" id="hud" hidden>
+      <button type="button" class="hud-back" id="backBtn" aria-label="Volver a la escena anterior">
+        <span aria-hidden="true">‹</span>
+      </button>
+      <span class="hud-step" id="stepLabel">02 / 07</span>
+    </header>
+
+    <!-- ESCENA 1: Para Maythe (revista botánica vintage + botella Coca-Cola) -->
+    <section class="scene scene--cover active" id="scene-0" data-scene="0" aria-label="Para Maythe">
+      <div class="cover-collage" aria-hidden="true">
+        <img class="collage-clipping clip-tulips" src="./assets/images/botanical-tulips.webp" alt="">
+        <img class="collage-clipping clip-hibiscus" src="./assets/images/botanical-hibiscus.webp" alt="">
+        <img class="collage-clipping clip-lilia" src="./assets/images/botanical-lilia.webp" alt="">
+        <img class="collage-torn-paper" src="./assets/images/torn-pink-script.webp" alt="">
+        <div class="collage-lace-strip"></div>
+        <img class="collage-flower fl-hibiscus" src="./assets/images/flower-hibiscus.webp" alt="">
+        <img class="collage-flower fl-sakura" src="./assets/images/flower-sakura.webp" alt="">
+        <img class="collage-flower fl-lily" src="./assets/images/flower-lily.webp" alt="">
+        <svg class="vintage-postmark" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <circle cx="60" cy="60" r="46" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <circle cx="60" cy="60" r="36" stroke="currentColor" stroke-width="1"/>
+          <path d="M16 54 H104 M16 66 H104" stroke="currentColor" stroke-width="0.9" opacity="0.65"/>
+          <text x="60" y="42" text-anchor="middle" font-size="8" letter-spacing="2" fill="currentColor">31 · XII · 2026</text>
+          <text x="60" y="83" text-anchor="middle" font-size="8" letter-spacing="2" fill="currentColor">EDICIÓN XXII</text>
+        </svg>
+      </div>
+
+      <div class="cover-editorial">
+        <img class="cover-bloom fresia" src="./assets/images/fresia.png" alt="">
+        <img class="cover-bloom clavel" src="./assets/images/clavel.png" alt="">
+        <h1 class="cover-title" id="coverTitle">Para <em aria-label="Maythe">
+          <svg class="signature" viewBox="0 0 222 85" role="img" aria-label="Maythe">
+            <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path pathLength="100" d="M4 53 Q18 65 32 19 C38 -3 22 6 13 23 C4 42 20 37 32 17 Q37 10 35 22 L28 55 C37 35 53 3 56 10 Q58 14 47 53 C61 24 75 1 78 10 C82 20 54 61 73 55 L82 44"/>
+              <path pathLength="100" d="M98 39 C98 23 76 43 81 54 Q86 62 100 34 C90 65 104 55 113 35 Q98 74 127 35 C124 48 114 87 103 80 C92 72 133 53 141 37"/>
+              <path pathLength="100" d="M154 12 C146 22 124 81 157 42 C201 -21 165 1 155 56 Q182 16 173 46 C164 71 208 40 196 34 C187 30 172 75 218 43"/>
+              <path pathLength="100" d="M131 27 Q147 24 161 25"/>
+            </g>
+          </svg>
+        </em></h1>
+        <p class="cover-subtitle" id="coverSubtitle">Hecho con mucho amor exclusivamente para ti ♡</p>
+
+        <div class="coca-loader" id="cocaLoader" aria-label="Cargando detalle">
+          <div class="coca-track">
+            <div class="coca-fill" id="cocaFill"></div>
+            <div class="coca-bottle-runner" id="cocaBottleRunner">
+              <span class="fizz" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <img class="coca-bottle-img" src="./assets/images/coca-cola-bottle.webp" alt="Botella de Coca-Cola">
+            </div>
+          </div>
+          <span class="coca-percent" id="cocaPercent">0%</span>
+        </div>
+
+        <div class="cover-actions">
+          <button type="button" class="btn-editorial" id="coverContinueBtn" disabled>Continuar</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ESCENA 2: Calendario vintage animado (sin títulos, instrucciones ni barras externas) -->
+    <section class="scene scene--calendar" id="scene-1" data-scene="1" aria-label="Calendario 2026">
+      <div class="cal-desk-ambient" aria-hidden="true"></div>
+      <div class="cal-wrapper" id="calWrapper">
+        <div class="cal-board">
+          <div class="cal-binding" aria-hidden="true">
+            <span class="cal-eyelet"></span>
+            <span class="cal-ring"></span>
+            <span class="cal-ring"></span>
+            <span class="cal-ring"></span>
+          </div>
+          <div class="cal-stack-thickness" aria-hidden="true"></div>
+          <div class="cal-pages-host" id="calPagesHost">
+            <!-- Hoja base final: Diciembre 2026 -->
+            <article class="cal-sheet cal-sheet--december" id="calDecember">
+              <div class="cal-perforation" aria-hidden="true"></div>
+              <header class="cal-sheet-head">
+                <span class="cal-year-tag">XII</span>
+                <span class="cal-month-banner">DICIEMBRE</span>
+                <span class="cal-year-tag">2026</span>
+              </header>
+              <div class="cal-month-body">
+                <div class="cal-weekdays" aria-hidden="true">
+                  <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
+                </div>
+                <div class="cal-grid" id="calDecGrid"></div>
+              </div>
+              <footer class="cal-sheet-foot">
+                <span class="cal-featured-day">31</span>
+                <span class="cal-featured-label">Diciembre · 2026</span>
+              </footer>
+            </article>
+            <!-- Las hojas independientes de Enero a Noviembre se montan vía JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESCENA 3: Cortinas de terciopelo y globos 22 -->
+    <section class="scene scene--curtains" id="scene-2" data-scene="2" aria-label="Cortinas y globos 22">
+      <audio id="pasilyo" preload="metadata" src="./assets/audio/pasilyo.mp3"></audio>
+      <div class="stage-backdrop" aria-hidden="true">
+        <div class="stage-glow"></div>
+        <img class="stage-flower sf-left" src="./assets/images/flower-lily.webp" alt="">
+        <img class="stage-flower sf-right" src="./assets/images/flower-hibiscus.webp" alt="">
+        <img class="stage-flower sf-bottom" src="./assets/images/flower-sakura.webp" alt="">
+      </div>
+
+      <div class="stage-content">
+        <p class="scene-kicker" id="curtainsKicker">22 vueltas al sol</p>
+        <h2 class="scene-title" id="curtainsTitle">Feliz cumpleaños mi amor</h2>
+        <p class="scene-copy" id="curtainsSubtitle"></p>
+
+        <div class="balloons-stage" id="balloonsStage">
+          <div class="balloon-unit balloon-left" id="balloonLeft" role="img" aria-label="Globo rosa número 2">
+            <img class="balloon-img" src="./assets/images/balloon-2.webp" alt="">
+            <svg class="balloon-string" viewBox="0 0 40 130" fill="none" aria-hidden="true">
+              <path id="stringPathLeft" d="M20 0 Q10 42 22 82 T16 128" stroke="#9F6B79" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="balloon-unit balloon-right" id="balloonRight" role="img" aria-label="Globo rosa número 2">
+            <img class="balloon-img" src="./assets/images/balloon-2.webp" alt="">
+            <svg class="balloon-string" viewBox="0 0 40 130" fill="none" aria-hidden="true">
+              <path id="stringPathRight" d="M20 0 Q30 42 18 82 T24 128" stroke="#9F6B79" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="scene-actions curtains-actions">
+          <button type="button" class="btn-editorial btn-discreet" id="curtainsContinueBtn">Continuar</button>
+        </div>
+      </div>
+
+      <!-- Sistema de malla deformable en Canvas para cortinas de terciopelo -->
+      <div class="petal-rain" aria-hidden="true"></div>
+      <button type="button" class="pull" aria-label="Abrir cortinas"><span><b>♡</b>Desliza o toca para abrir</span></button>
+      <canvas class="curtain-canvas" id="curtainCanvas" aria-hidden="true"></canvas>
+      <div class="curtain-rod" aria-hidden="true">
+        <span class="rod-finial left"></span>
+        <span class="rod-finial right"></span>
+      </div>
+    </section>
+
+    <!-- ESCENA 4: Libro vintage tridimensional -->
+    <section class="scene scene--book" id="scene-3" data-scene="3" aria-label="Libro vintage">
+      <div class="book-ambient-flora" aria-hidden="true">
+        <img class="book-flora bf-1" src="./assets/images/flower-sakura.webp" alt="">
+        <img class="book-flora bf-2" src="./assets/images/flower-lily.webp" alt="">
+        <div class="book-vignette"></div>
+      </div>
+
+      <header class="scene-head">
+        <p class="scene-kicker" id="bookKicker">Capítulo XXII</p>
+        <h2 class="scene-title" id="bookHeading">Un pequeño libro</h2>
+      </header>
+
+      <div class="book-viewport" id="bookViewport">
+        <div class="book-3d" id="book3d" role="region" aria-label="Libro interactivo">
+          <!-- Contraportada -->
+          <div class="book-back-cover"></div>
+          <!-- Bloque visible de páginas envejecidas -->
+          <div class="book-page-block">
+            <div class="book-edge-right" aria-hidden="true"></div>
+            <div class="book-edge-bottom" aria-hidden="true"></div>
+          </div>
+          <!-- Lomo independiente -->
+          <div class="book-spine" aria-hidden="true">
+            <span class="spine-band"></span>
+            <span class="spine-title">MAYTHE · XXII</span>
+            <span class="spine-band"></span>
+          </div>
+          <!-- Hoja base derecha (página activa actual) -->
+          <div class="book-spread-base" id="bookSpreadBase"></div>
+          <!-- Contenedor de hojas independientes que giran desde el eje de encuadernación -->
+          <div class="book-leaves-host" id="bookLeavesHost"></div>
+          <!-- Portada delantera rígida con textura de portada -->
+          <div class="book-front-cover" id="bookFrontCover" tabindex="0" role="button" aria-label="Abrir libro vintage">
+            <div class="cover-face cover-front">
+              <img src="./assets/images/book-cover.webp" alt="Portada vintage del libro">
+              <div class="cover-sheen" aria-hidden="true"></div>
+            </div>
+            <div class="cover-face cover-inner-left">
+              <div class="exlibris-card">
+                <span class="exlibris-ornament">❦</span>
+                <p class="exlibris-label">EX LIBRIS</p>
+                <p class="exlibris-name">Maythe</p>
+                <p class="exlibris-date">31 · XII · 2026</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="scene-hint" id="bookHint">Toca la portada para abrir · desliza o pulsa para pasar las hojas</p>
+
+      <div class="book-controls">
+        <button type="button" class="btn-soft" id="bookPrevBtn" disabled>‹ Anterior</button>
+        <span class="book-counter" id="bookCounter" aria-live="polite">Portada</span>
+        <button type="button" class="btn-editorial btn-compact" id="bookNextBtn">Abrir libro</button>
+      </div>
+    </section>
+
+    <!-- ESCENA 5: Cámara Sony rosada (Y2K album + giro físico 90°) -->
+    <section class="scene scene--camera" id="scene-4" data-scene="4" aria-label="Cámara de recuerdos">
+      <div class="y2k-album-bg" aria-hidden="true">
+      </div>
+
+      <header class="scene-head">
+        <p class="scene-kicker" id="camKicker">Álbum de recuerdos</p>
+        <h2 class="scene-title" id="camTitle">Tu cámara rosada</h2>
+      </header>
+
+      <div class="camera-stage" id="cameraStage">
+        <div class="camera-rig" id="cameraRig">
+          <div class="camera-body" id="cameraBody">
+            <button class="cam-lcd" id="camLcd" aria-label="Ampliar foto">
+              <span class="cam-photo-rotator"><img draggable="false" id="camPhoto" alt=""></span>
+            </button>
+            <button class="shutter" aria-label="Crear Polaroid" title="Crear Polaroid"></button>
+            <!-- Carcasa exacta de la cámara Sony DSC-W130 -->
+            <img class="cam-shell-img" src="./assets/images/sony-camera-pink.webp" alt="Cámara Sony DSC-W130 rosada">
+            <!-- Controles táctiles integrados sobre la cruceta física de la cámara -->
+            <button type="button" class="cam-hotspot cam-hs-prev" id="camPrevHotspot" aria-label="Foto anterior" title="Anterior"></button>
+            <button type="button" class="cam-hotspot cam-hs-next" id="camNextHotspot" aria-label="Siguiente foto" title="Siguiente"></button>
+            <button type="button" class="cam-hotspot cam-hs-center" id="camCenterHotspot" aria-label="Girar cámara" title="Girar"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cam-meta">
+        <div class="album-nav">
+          <button data-step="-1" aria-label="Anterior">‹</button>
+          <span class="cam-indicator" id="camIndicator" aria-live="polite"></span>
+          <button data-step="1" aria-label="Siguiente">›</button>
+        </div>
+        <span class="cam-caption" id="camCaption"></span>
+        <small id="albumHint"></small>
+      </div>
+      <dialog class="album-view" aria-label="Recuerdo">
+        <button class="album-close" aria-label="Cerrar">×</button>
+        <button class="print-card" aria-label="Voltear Polaroid">
+          <span class="print-front"><img draggable="false" alt=""><span></span></span>
+          <span class="print-back"></span>
+        </button>
+        <div class="album-nav">
+          <button data-step="-1" aria-label="Foto previa">‹</button>
+          <small></small>
+          <button data-step="1" aria-label="Foto siguiente">›</button>
+        </div>
+      </dialog>
+      <div class="scene-actions cam-actions">
+        <button type="button" class="btn-soft" id="camRotateBtn">Girar cámara</button>
+        <button class="btn-soft" id="printPhoto">Polaroid</button>
+        <button type="button" class="btn-editorial btn-compact" id="camContinueBtn">Continuar</button>
+      </div>
+    </section>
+
+    <!-- ESCENA 6: Carta romántica (sobre por capas + extracción real de la hoja) -->
+    <section class="scene scene--letter" id="scene-5" data-scene="5" aria-label="Carta romántica">
+      <audio id="woman" preload="auto" src="./assets/audio/woman.mp3"></audio>
+      <div class="desk-decor" aria-hidden="true">
+        <img class="desk-torn desk-torn-tl" src="./assets/images/torn-pink-script.webp" alt="">
+        <img class="desk-flower df-tr" src="./assets/images/flower-hibiscus.webp" alt="">
+        <img class="desk-flower df-bl" src="./assets/images/flower-sakura.webp" alt="">
+      </div>
+
+      <header class="scene-head letter-head" id="letterHead">
+        <p class="scene-kicker" id="letterKicker">Correspondencia íntima</p>
+        <h2 class="scene-title" id="letterHeading">Una carta para ti</h2>
+      </header>
+
+      <div class="letter-stage" id="letterStage">
+        <!-- Modelo único de sobre por capas independientes -->
+        <div class="envelope-model" id="envelopeModel" role="button" tabindex="0" aria-label="Abrir sobre con carta">
+          <!-- Capa 1: Parte posterior -->
+          <div class="env-layer env-back"></div>
+
+          <!-- Capa 2: Hoja interior real (la misma que se extrae y se lee) -->
+          <article class="letter-sheet" id="letterSheet" aria-label="Contenido de la carta">
+            <div class="sheet-fibers" aria-hidden="true"></div>
+            <div class="sheet-floral-corner" aria-hidden="true">
+              <img src="./assets/images/flor-m.png" alt="">
+            </div>
+            <div class="sheet-content" id="letterContent"></div>
+          </article>
+
+          <!-- Capa 3: Pliegues laterales -->
+          <div class="env-layer env-side-left" aria-hidden="true"></div>
+          <div class="env-layer env-side-right" aria-hidden="true"></div>
+
+          <!-- Capa 4: Bolsillo frontal -->
+          <div class="env-layer env-front-pocket" aria-hidden="true"></div>
+
+          <!-- Capa 5: Solapa superior giratoria -->
+          <div class="env-layer env-top-flap" id="envTopFlap" aria-hidden="true">
+            <div class="flap-outer"></div>
+            <div class="flap-inner"></div>
+          </div>
+
+          <!-- Capa 6: Sello decorativo de lacre -->
+          <div class="env-wax-seal" id="envWaxSeal" aria-hidden="true">
+            <span>♡</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="playWoman" class="btn-soft" hidden>Escuchar Woman</button>
+      <button id="letterVoice" class="btn-soft" hidden>Escuchar tu voz</button>
+      <p class="scene-hint" id="letterHint">Toca el sello del sobre para abrir la carta</p>
+
+      <div class="scene-actions">
+        <button type="button" class="btn-soft" id="letterPrev" hidden>‹ Anterior</button>
+        <span id="letterNumber" aria-live="polite"></span>
+        <button type="button" class="btn-editorial btn-compact" id="letterContinueBtn" disabled>Continuar</button>
+      </div>
+    </section>
+
+    <!-- ESCENA 7: Pastel vintage estilo Lambeth y velas -->
+    <section class="scene scene--cake" id="scene-6" data-scene="6" aria-label="Pastel de cumpleaños">
+      <div class="cake-candlelight" id="cakeCandlelight" aria-hidden="true"></div>
+      <div class="celebration-layer" id="celebrationLayer" aria-hidden="true"></div>
+
+      <header class="scene-head">
+        <p class="scene-kicker" id="cakeKicker">Última escena · 22</p>
+        <h2 class="cake-wish-prompt" id="cakePrompt">Pide un deseo en esta nueva etapa de tu vida</h2>
+      </header>
+
+      <div class="cake-stage" id="cakeStage">
+        <!-- Pastel Lambeth detallado en SVG + velas y humo independientes -->
+        <div class="platter"></div>
+        <svg class="dessert" viewBox="150 265 440 450" role="img" aria-label="Pastel de fresas con crema rosa y dos velas que forman el 22">
+          <defs><clipPath id="creamEdge"><path d="M165 570 Q168 545 180 531 L179 490 189 474 Q179 431 200 399 L224 361 Q235 339 249 343 Q262 302 303 313 L327 293 Q344 258 365 289 L374 302 410 310 Q444 267 471 319 L494 337 Q529 358 532 393 Q558 413 550 456 L546 491 Q566 520 566 567 L572 605 552 629 536 659 501 669 Q475 701 437 702 L405 695 377 703 343 697 318 699 283 685 247 681 226 659 187 640 169 611Z"/></clipPath></defs>
+          <image href="./assets/images/pastel.png" width="736" height="981" clip-path="url(#creamEdge)"/>
+        </svg>
+        <div class="wax" aria-hidden="true">
+          <img src="./assets/images/vela.png" alt="">
+          <i class="candle-flame-wrap"><i class="fire"></i></i>
+          <i class="candle-smoke"></i>
+        </div>
+        <div class="wax" aria-hidden="true">
+          <img src="./assets/images/vela.png" alt="">
+          <i class="candle-flame-wrap"><i class="fire"></i></i>
+          <i class="candle-smoke"></i>
+        </div>
+      </div>
+      <p id="micNotice" role="status"></p>
+      <div class="cake-outcome" id="cakeOutcome" aria-live="polite">
+        <img class="last-photo" src="./assets/photos/maythe-1.png" alt="Maythe con su suéter rosa">
+        <p class="cake-final-wish" id="cakeFinalWish"></p>
+        <p class="cake-greeting" id="cakeGreeting"></p>
+        <p class="farewell"></p>
+      </div>
+
+      <div class="scene-actions cake-actions" id="cakeActions">
+        <button type="button" class="btn-editorial" id="blowCandlesBtn">Soplar las velas</button>
+        <button type="button" class="btn-soft btn-mic" id="micBlowBtn">Soplar al micrófono</button>
+        <button type="button" class="btn-soft" id="replayExperienceBtn" hidden>Ver de nuevo</button>
+      </div>
+    </section>
+
+    <dialog id="memories" aria-labelledby="memoryTitle">
+      <form method="dialog">
+        <h2 id="memoryTitle">Para volver cuando quieras</h2>
+        <button value="0">Vivirlo todo de nuevo</button>
+        <button value="3">Un pequeño libro</button>
+        <button value="4">Tu cámara rosada</button>
+        <button value="5">Una carta para ti</button>
+        <button value="6">Pedir otro deseo</button>
+        <details><summary>Un último secreto del 31 ♡</summary>
+          <p>Cuando empiece la cuenta regresiva, acuérdate de que para mí la mejor parte del 31 pasó mucho antes de las doce porque un día como hoy llegaste al mundo tú y qué suerte la mía haber coincidido contigo</p>
+        </details>
+        <button value="">Cerrar</button>
+      </form>
+    </dialog>
+
+    <footer class="footer" id="footer" hidden>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+    </footer>
+  </main>
+
+  <script defer src="./config/content.js?v=36"></script>
+  <script defer src="./js/sceneController.js"></script>
+  <script defer src="./js/scenes/calendarScene.js?v=17"></script>
+  <script defer src="./js/scenes/coverScene.js?v=17"></script>
+  <script defer src="./js/scenes/curtainsScene.js?v=17"></script>
+  <script defer src="./js/scenes/bookScene.js?v=25"></script>
+  <script defer src="./js/scenes/cameraScene.js?v=23"></script>
+  <script defer src="./js/scenes/letterScene.js?v=34"></script>
+  <script defer src="./js/scenes/cakeScene.js?v=35"></script>
+  <script defer src="./js/main.js?v=17"></script>
+</body>
+</html>

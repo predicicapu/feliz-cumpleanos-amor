@@ -1,0 +1,341 @@
+/* Escena 1: Papel antiguo y encuadernación vintage (exclusivamente calendario) */
+.scene--calendar {
+  padding: calc(env(safe-area-inset-top, 0px) + 24px) 20px calc(env(safe-area-inset-bottom, 0px) + 24px);
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 245, 233, 0.72) 0%, rgba(235, 215, 195, 0.45) 56%, rgba(196, 166, 146, 0.6) 100%),
+    repeating-linear-gradient(0deg, rgba(120, 62, 77, 0.025) 0 1px, transparent 1px 28px),
+    linear-gradient(165deg, #F5E9DB 0%, #EAD7C3 54%, #DEC4AC 100%);
+}
+
+.cal-desk-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 20% 15%, rgba(255, 255, 255, 0.35), transparent 55%),
+    radial-gradient(ellipse at 82% 85%, rgba(120, 62, 77, 0.14), transparent 55%);
+}
+
+.cal-wrapper {
+  position: relative;
+  width: min(82vw, 316px);
+  height: min(64svh, 466px);
+  perspective: 1450px;
+  display: grid;
+  place-items: center;
+}
+
+/* Tablero de encuadernación vintage */
+.cal-board {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 26px 14px 16px;
+  border-radius: 16px 16px 20px 20px;
+  background:
+    linear-gradient(180deg, #915464 0%, #783E4D 62%, #63303E 100%);
+  border: 1px solid rgba(255, 245, 233, 0.25);
+  box-shadow:
+    0 28px 55px rgba(72, 32, 42, 0.34),
+    0 8px 18px rgba(72, 32, 42, 0.22),
+    inset 0 1px 0 rgba(255, 235, 225, 0.35),
+    inset 0 -4px 12px rgba(42, 16, 24, 0.35);
+}
+
+/* Textura de lino / encuadernación en el tablero */
+.cal-board::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 12px 12px 16px 16px;
+  border: 1px dashed rgba(255, 245, 233, 0.22);
+  pointer-events: none;
+}
+
+/* Herrajes metálicos superiores */
+.cal-binding {
+  position: absolute;
+  top: 7px;
+  left: 26px;
+  right: 26px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.cal-eyelet {
+  position: absolute;
+  left: 50%;
+  top: -1px;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FFF4D6, #B89056 68%, #7E5E31 100%);
+  box-shadow: 0 2px 5px rgba(40, 15, 20, 0.45), inset 0 0 0 3px #4D222D;
+}
+
+.cal-ring {
+  width: 12px;
+  height: 24px;
+  border-radius: 999px;
+  border: 2.5px solid #D9B780;
+  background: linear-gradient(90deg, rgba(255, 245, 214, 0.4), transparent);
+  box-shadow: 0 3px 6px rgba(45, 18, 25, 0.38);
+}
+
+/* Grosor físico del taco de hojas */
+.cal-stack-thickness {
+  position: absolute;
+  left: 17px;
+  right: 17px;
+  top: 30px;
+  bottom: 10px;
+  border-radius: 6px 6px 12px 12px;
+  background:
+    repeating-linear-gradient(180deg, #EFE0CE 0 2px, #D9C3AE 2px 3px);
+  box-shadow: 0 8px 16px rgba(55, 24, 33, 0.28);
+  transition: transform 0.6s cubic-bezier(0.22, 0.8, 0.25, 1);
+}
+
+.cal-pages-host {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: flat;
+}
+
+/* Cada hoja física del calendario */
+.cal-sheet {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px 6px 12px 12px;
+  background:
+    radial-gradient(circle at 50% 25%, #FFFBF5 0%, #F7ECDF 68%, #EFE0CE 100%);
+  border: 1px solid #DEC8B5;
+  box-shadow:
+    0 6px 14px rgba(84, 42, 52, 0.16),
+    inset 0 0 22px rgba(196, 160, 134, 0.18);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform-origin: 50% 4%;
+  backface-visibility: visible;
+  will-change: transform, opacity;
+  --fold-opacity: 0;
+  --shade-opacity: 0;
+  --curl-angle: 130deg;
+}
+
+/* Brillo diagonal de papel curvado al doblarse */
+.cal-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  background: linear-gradient(
+    var(--curl-angle),
+    rgba(255, 255, 255, 0) 24%,
+    rgba(255, 252, 247, 0.56) 46%,
+    rgba(130, 74, 86, 0.14) 72%,
+    rgba(72, 30, 40, 0.24) 100%
+  );
+  opacity: var(--fold-opacity);
+}
+
+/* Reverso de la esquina doblada */
+.cal-sheet::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: var(--corner, 0px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  z-index: 5;
+  border-radius: 55% 0 0;
+  background: linear-gradient(135deg, #af9079, #fffdf4 32%, #e5ceba 49%, #b89882 50%, #fff3e6 75%);
+  box-shadow: -4px -5px 10px #4f1b302b;
+  opacity: var(--shade-opacity);
+}
+
+.cal-perforation {
+  height: 11px;
+  background:
+    radial-gradient(circle, #8B4E5E 2px, transparent 2.4px) 0 5px / 14px 10px repeat-x;
+  border-bottom: 1px dashed rgba(139, 78, 94, 0.25);
+  opacity: var(--perf-opacity, 0.72);
+  flex-shrink: 0;
+}
+
+.cal-sheet-head {
+  padding: 11px 16px 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(180deg, rgba(248, 200, 220, 0.58), rgba(248, 200, 220, 0.22));
+  border-bottom: 1px solid rgba(199, 124, 145, 0.35);
+}
+
+.cal-month-banner {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--burgundy);
+}
+
+.cal-year-tag {
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--ink-muted);
+}
+
+/* Cuerpo compartido para TODOS los meses (Enero a Diciembre) */
+.cal-month-body {
+  flex: 1;
+  padding: 10px 14px 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 5px;
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--botanical-green);
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 4px;
+  column-gap: 2px;
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.cal-day {
+  position: relative;
+  height: 27px;
+  display: grid;
+  place-items: center;
+}
+
+.cal-day--empty {
+  pointer-events: none;
+}
+
+.cal-day--31 {
+  color: var(--burgundy);
+  font-weight: 700;
+  z-index: 2;
+}
+
+.cal-sheet-foot {
+  padding: 6px 16px 11px;
+  border-top: 1px solid rgba(199, 124, 145, 0.28);
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+}
+
+.cal-featured-day {
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1;
+  color: var(--burgundy);
+}
+
+.cal-featured-label {
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+/* Perforación en tensión al desprenderse la hoja */
+.cal-sheet.is-detaching .cal-perforation {
+  opacity: 0.38;
+  transition: opacity 0.25s ease;
+}
+
+/* Hoja final de Diciembre 2026 */
+.cal-sheet--december {
+  z-index: 1;
+}
+
+.cal-heart-svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  transform: translate(-50%, -50%) rotate(-7deg);
+  pointer-events: none;
+  overflow: visible;
+}
+
+.cal-heart-path {
+  fill: transparent;
+  stroke: #B94869;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+
+}
+
+.cal-sheet--december.marked .cal-heart-path {
+  stroke-dashoffset: 0;
+  fill: rgba(255, 145, 181, 0.26);
+}
+
+@media (max-height: 740px) {
+  .cal-wrapper {
+    height: min(68svh, 396px);
+  }
+  .cal-day {
+    height: 22px;
+    font-size: 14px;
+  }
+  .cal-grid {
+    row-gap: 3px;
+  }
+  .cal-featured-day {
+    font-size: 24px;
+  }
+}
+
+.cal-left::after { left: 0; right: auto; transform: scaleX(-1); }
+.cal-weekdays { text-align: center; column-gap: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .cal-sheet--december.marked .cal-heart-path {
+    animation: cal-ink 1.22s .66s ease-in-out both;
+  }
+}
+@keyframes cal-ink {
+  0% { stroke-dashoffset: 100; fill: transparent; stroke-width: 1; }
+  46% { stroke-dashoffset: 51; stroke-width: 2.2; }
+  85% { stroke-dashoffset: 0; fill: transparent; }
+  100% { stroke-dashoffset: 0; fill: #ff91b537; }
+}
+
+.cal-heart-path {stroke:#bd213f}
+.scene--calendar:has(.marked)::after {content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 15%,#310d2040 58%,#200718ad);animation:dimEdges 1.7s both}
+@keyframes dimEdges {from{opacity:0}to{opacity:1}}
